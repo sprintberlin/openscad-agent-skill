@@ -5,7 +5,7 @@ description: "Model, modify and verify 2D and 3D parts with OpenSCAD; export STL
 
 # OpenSCAD modeling
 
-1. Write a parametric `.scad` model. Check OpenSCAD output for errors and relevant warnings.
+1. Write a parametric `.scad` model. Check OpenSCAD output for errors and relevant warnings. Parametrize as much as sensible: every dimension that may change (tilt angle, wall thickness, bend and corner radii, clearances, slot sizes, lengths) is a named variable with a default and a unit comment at the top (Customizer sections `/* [Name] */`). Derive dependent values from them. Changing a variable alone must be enough to adapt the part. Add `assert()` for invalid combinations. For printed parts offer a `part` switch (print orientation vs. use orientation).
 2. Export with `openscad -o part.stl part.scad` (3D), `openscad -o part.svg part.scad` or `openscad -o part.dxf part.scad` (2D). Overrides: `-D name=value`.
 3. Render and visually inspect views appropriate to the geometry; correct and repeat. Example:
    ```sh
