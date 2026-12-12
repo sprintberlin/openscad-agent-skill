@@ -13,6 +13,7 @@ description: "Model, modify and verify 2D and 3D parts with OpenSCAD; export STL
    ```
    Camera rotations: top `0,0,0`, front `90,0,0`, side `90,0,90`, iso `55,0,25`; seven values are translation, rotation in degrees, distance.
 4. Check dimensions against the requirements. On versions supporting it, use `--summary=bounding-box` on export. For an optional STL edge, bounding-box and volume check, run `python <skill-dir>/scripts/check_stl.py part.stl`; add `--expect-size X,Y,Z` when known. An edge check alone does not prove a mesh valid.
-5. Report what was checked and any limitations.
+5. Document and push after every iteration, not only at the end. Each design lives in its own folder with `part.scad`, `export/`, `views/`, user `photos/` and a `README.md` holding the concept, a measurement table (each value marked measured, estimated or derived), files, checks, print settings, version history and open items. Commit and push after each change.
+6. Report what was checked and any limitations. When a user measurement is ambiguous (which gap, which direction), re-read the photos and state the assignment; ask only if the photos do not settle it.
 
 References, relative to the skill directory: `references/install.md`, `references/syntax.md`, `references/patterns-2d.md`, `references/patterns-3d.md`, `references/libraries.md`, `references/pitfalls.md`.
